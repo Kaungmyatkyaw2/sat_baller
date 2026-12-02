@@ -1,9 +1,10 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import { hash } from "bcryptjs";
 import { PlayerPosition, PrismaClient } from "../generated/prisma/client.ts";
+import { createPostgresConfig } from "../utils/database-config.ts";
 
 const connectionString = process.env.DATABASE_URL ?? "postgresql://postgres:postgres@localhost:5432/pecs_saturday_baller";
-const db = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+const db = new PrismaClient({ adapter: new PrismaPg(createPostgresConfig(connectionString)) });
 
 const players = [
   ["Mirshahin", PlayerPosition.FORWARD, 9],
