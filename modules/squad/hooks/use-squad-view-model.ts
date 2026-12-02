@@ -1,21 +1,11 @@
 "use client";
-
-import { useMemo, useState } from "react";
-import { players } from "@/data/sample-data";
-
+import { useState } from "react";
+import { api } from "@/trpc/react";
 export type SquadSort = "goals" | "appearances" | "minutes";
-
 export function useSquadViewModel() {
-  const [sort, setSort] = useState<SquadSort>("goals");
+  const [sort, setSortValue] = useState<SquadSort>("goals");
   const [page, setPage] = useState(1);
-  const sortedPlayers = useMemo(() => [...players].sort((a, b) => b[sort] - a[sort]), [sort]);
-  const totals = {
-    players: players.length,
-    appearances: players.reduce((sum, player) => sum + player.appearances, 0),
-    goals: players.reduce((sum, player) => sum + player.goals, 0),
-    minutes: players.reduce((sum, player) => sum + player.minutes, 0),
-  };
-  const pageSize = 6;
-  const pageCount = Math.max(1, Math.ceil(sortedPlayers.length / pageSize));
-  return { sort, setSort, sortedPlayers: sortedPlayers.slice((page - 1) * pageSize, page * pageSize), totals, page, setPage, pageCount };
+  const query = api.players.list.useQuery({ page, pageSize: 10, status: "ACTIVE", sort });
+  const setSort = (value: SquadSort) => { setSortValue(value); setPage(1); };
+  return { sort, setSort, players: query.data?.items ?? [], totals: { players: query.data?.total ?? 0, appearances: query.data?.totals.appearances ?? 0, goals: query.data?.totals.goals ?? 0, minutes: query.data?.totals.minutes ?? 0 }, page, setPage, pageCount: query.data?.pageCount ?? 1, isLoading: query.isLoading };
 }

@@ -29,11 +29,15 @@ export type AggregatePlayer = {
 export type PlayerAvgAggregateOutputType = {
   jerseyNumber: number | null
   defaultMinutes: number | null
+  importedAppearances: number | null
+  importedGoals: number | null
 }
 
 export type PlayerSumAggregateOutputType = {
   jerseyNumber: number | null
   defaultMinutes: number | null
+  importedAppearances: number | null
+  importedGoals: number | null
 }
 
 export type PlayerMinAggregateOutputType = {
@@ -43,6 +47,8 @@ export type PlayerMinAggregateOutputType = {
   jerseyNumber: number | null
   status: $Enums.PlayerStatus | null
   defaultMinutes: number | null
+  importedAppearances: number | null
+  importedGoals: number | null
   notes: string | null
   joinedAt: Date | null
   userId: string | null
@@ -57,6 +63,8 @@ export type PlayerMaxAggregateOutputType = {
   jerseyNumber: number | null
   status: $Enums.PlayerStatus | null
   defaultMinutes: number | null
+  importedAppearances: number | null
+  importedGoals: number | null
   notes: string | null
   joinedAt: Date | null
   userId: string | null
@@ -71,6 +79,8 @@ export type PlayerCountAggregateOutputType = {
   jerseyNumber: number
   status: number
   defaultMinutes: number
+  importedAppearances: number
+  importedGoals: number
   notes: number
   joinedAt: number
   userId: number
@@ -83,11 +93,15 @@ export type PlayerCountAggregateOutputType = {
 export type PlayerAvgAggregateInputType = {
   jerseyNumber?: true
   defaultMinutes?: true
+  importedAppearances?: true
+  importedGoals?: true
 }
 
 export type PlayerSumAggregateInputType = {
   jerseyNumber?: true
   defaultMinutes?: true
+  importedAppearances?: true
+  importedGoals?: true
 }
 
 export type PlayerMinAggregateInputType = {
@@ -97,6 +111,8 @@ export type PlayerMinAggregateInputType = {
   jerseyNumber?: true
   status?: true
   defaultMinutes?: true
+  importedAppearances?: true
+  importedGoals?: true
   notes?: true
   joinedAt?: true
   userId?: true
@@ -111,6 +127,8 @@ export type PlayerMaxAggregateInputType = {
   jerseyNumber?: true
   status?: true
   defaultMinutes?: true
+  importedAppearances?: true
+  importedGoals?: true
   notes?: true
   joinedAt?: true
   userId?: true
@@ -125,6 +143,8 @@ export type PlayerCountAggregateInputType = {
   jerseyNumber?: true
   status?: true
   defaultMinutes?: true
+  importedAppearances?: true
+  importedGoals?: true
   notes?: true
   joinedAt?: true
   userId?: true
@@ -226,6 +246,8 @@ export type PlayerGroupByOutputType = {
   jerseyNumber: number | null
   status: $Enums.PlayerStatus
   defaultMinutes: number
+  importedAppearances: number
+  importedGoals: number
   notes: string | null
   joinedAt: Date
   userId: string | null
@@ -263,6 +285,8 @@ export type PlayerWhereInput = {
   jerseyNumber?: Prisma.IntNullableFilter<"Player"> | number | null
   status?: Prisma.EnumPlayerStatusFilter<"Player"> | $Enums.PlayerStatus
   defaultMinutes?: Prisma.IntFilter<"Player"> | number
+  importedAppearances?: Prisma.IntFilter<"Player"> | number
+  importedGoals?: Prisma.IntFilter<"Player"> | number
   notes?: Prisma.StringNullableFilter<"Player"> | string | null
   joinedAt?: Prisma.DateTimeFilter<"Player"> | Date | string
   userId?: Prisma.StringNullableFilter<"Player"> | string | null
@@ -279,6 +303,8 @@ export type PlayerOrderByWithRelationInput = {
   jerseyNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   defaultMinutes?: Prisma.SortOrder
+  importedAppearances?: Prisma.SortOrder
+  importedGoals?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -299,6 +325,8 @@ export type PlayerWhereUniqueInput = Prisma.AtLeast<{
   jerseyNumber?: Prisma.IntNullableFilter<"Player"> | number | null
   status?: Prisma.EnumPlayerStatusFilter<"Player"> | $Enums.PlayerStatus
   defaultMinutes?: Prisma.IntFilter<"Player"> | number
+  importedAppearances?: Prisma.IntFilter<"Player"> | number
+  importedGoals?: Prisma.IntFilter<"Player"> | number
   notes?: Prisma.StringNullableFilter<"Player"> | string | null
   joinedAt?: Prisma.DateTimeFilter<"Player"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Player"> | Date | string
@@ -314,6 +342,8 @@ export type PlayerOrderByWithAggregationInput = {
   jerseyNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   defaultMinutes?: Prisma.SortOrder
+  importedAppearances?: Prisma.SortOrder
+  importedGoals?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -336,6 +366,8 @@ export type PlayerScalarWhereWithAggregatesInput = {
   jerseyNumber?: Prisma.IntNullableWithAggregatesFilter<"Player"> | number | null
   status?: Prisma.EnumPlayerStatusWithAggregatesFilter<"Player"> | $Enums.PlayerStatus
   defaultMinutes?: Prisma.IntWithAggregatesFilter<"Player"> | number
+  importedAppearances?: Prisma.IntWithAggregatesFilter<"Player"> | number
+  importedGoals?: Prisma.IntWithAggregatesFilter<"Player"> | number
   notes?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
   joinedAt?: Prisma.DateTimeWithAggregatesFilter<"Player"> | Date | string
   userId?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
@@ -350,6 +382,8 @@ export type PlayerCreateInput = {
   jerseyNumber?: number | null
   status?: $Enums.PlayerStatus
   defaultMinutes?: number
+  importedAppearances?: number
+  importedGoals?: number
   notes?: string | null
   joinedAt?: Date | string
   createdAt?: Date | string
@@ -365,6 +399,8 @@ export type PlayerUncheckedCreateInput = {
   jerseyNumber?: number | null
   status?: $Enums.PlayerStatus
   defaultMinutes?: number
+  importedAppearances?: number
+  importedGoals?: number
   notes?: string | null
   joinedAt?: Date | string
   userId?: string | null
@@ -380,6 +416,8 @@ export type PlayerUpdateInput = {
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
   defaultMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  importedAppearances?: Prisma.IntFieldUpdateOperationsInput | number
+  importedGoals?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -395,6 +433,8 @@ export type PlayerUncheckedUpdateInput = {
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
   defaultMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  importedAppearances?: Prisma.IntFieldUpdateOperationsInput | number
+  importedGoals?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -410,6 +450,8 @@ export type PlayerCreateManyInput = {
   jerseyNumber?: number | null
   status?: $Enums.PlayerStatus
   defaultMinutes?: number
+  importedAppearances?: number
+  importedGoals?: number
   notes?: string | null
   joinedAt?: Date | string
   userId?: string | null
@@ -424,6 +466,8 @@ export type PlayerUpdateManyMutationInput = {
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
   defaultMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  importedAppearances?: Prisma.IntFieldUpdateOperationsInput | number
+  importedGoals?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -437,6 +481,8 @@ export type PlayerUncheckedUpdateManyInput = {
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
   defaultMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  importedAppearances?: Prisma.IntFieldUpdateOperationsInput | number
+  importedGoals?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -456,6 +502,8 @@ export type PlayerCountOrderByAggregateInput = {
   jerseyNumber?: Prisma.SortOrder
   status?: Prisma.SortOrder
   defaultMinutes?: Prisma.SortOrder
+  importedAppearances?: Prisma.SortOrder
+  importedGoals?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -466,6 +514,8 @@ export type PlayerCountOrderByAggregateInput = {
 export type PlayerAvgOrderByAggregateInput = {
   jerseyNumber?: Prisma.SortOrder
   defaultMinutes?: Prisma.SortOrder
+  importedAppearances?: Prisma.SortOrder
+  importedGoals?: Prisma.SortOrder
 }
 
 export type PlayerMaxOrderByAggregateInput = {
@@ -475,6 +525,8 @@ export type PlayerMaxOrderByAggregateInput = {
   jerseyNumber?: Prisma.SortOrder
   status?: Prisma.SortOrder
   defaultMinutes?: Prisma.SortOrder
+  importedAppearances?: Prisma.SortOrder
+  importedGoals?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -489,6 +541,8 @@ export type PlayerMinOrderByAggregateInput = {
   jerseyNumber?: Prisma.SortOrder
   status?: Prisma.SortOrder
   defaultMinutes?: Prisma.SortOrder
+  importedAppearances?: Prisma.SortOrder
+  importedGoals?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -499,6 +553,8 @@ export type PlayerMinOrderByAggregateInput = {
 export type PlayerSumOrderByAggregateInput = {
   jerseyNumber?: Prisma.SortOrder
   defaultMinutes?: Prisma.SortOrder
+  importedAppearances?: Prisma.SortOrder
+  importedGoals?: Prisma.SortOrder
 }
 
 export type PlayerScalarRelationFilter = {
@@ -575,6 +631,8 @@ export type PlayerCreateWithoutUserInput = {
   jerseyNumber?: number | null
   status?: $Enums.PlayerStatus
   defaultMinutes?: number
+  importedAppearances?: number
+  importedGoals?: number
   notes?: string | null
   joinedAt?: Date | string
   createdAt?: Date | string
@@ -589,6 +647,8 @@ export type PlayerUncheckedCreateWithoutUserInput = {
   jerseyNumber?: number | null
   status?: $Enums.PlayerStatus
   defaultMinutes?: number
+  importedAppearances?: number
+  importedGoals?: number
   notes?: string | null
   joinedAt?: Date | string
   createdAt?: Date | string
@@ -619,6 +679,8 @@ export type PlayerUpdateWithoutUserInput = {
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
   defaultMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  importedAppearances?: Prisma.IntFieldUpdateOperationsInput | number
+  importedGoals?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -633,6 +695,8 @@ export type PlayerUncheckedUpdateWithoutUserInput = {
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
   defaultMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  importedAppearances?: Prisma.IntFieldUpdateOperationsInput | number
+  importedGoals?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -647,6 +711,8 @@ export type PlayerCreateWithoutParticipationsInput = {
   jerseyNumber?: number | null
   status?: $Enums.PlayerStatus
   defaultMinutes?: number
+  importedAppearances?: number
+  importedGoals?: number
   notes?: string | null
   joinedAt?: Date | string
   createdAt?: Date | string
@@ -661,6 +727,8 @@ export type PlayerUncheckedCreateWithoutParticipationsInput = {
   jerseyNumber?: number | null
   status?: $Enums.PlayerStatus
   defaultMinutes?: number
+  importedAppearances?: number
+  importedGoals?: number
   notes?: string | null
   joinedAt?: Date | string
   userId?: string | null
@@ -691,6 +759,8 @@ export type PlayerUpdateWithoutParticipationsInput = {
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
   defaultMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  importedAppearances?: Prisma.IntFieldUpdateOperationsInput | number
+  importedGoals?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -705,6 +775,8 @@ export type PlayerUncheckedUpdateWithoutParticipationsInput = {
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
   defaultMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  importedAppearances?: Prisma.IntFieldUpdateOperationsInput | number
+  importedGoals?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -750,6 +822,8 @@ export type PlayerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   jerseyNumber?: boolean
   status?: boolean
   defaultMinutes?: boolean
+  importedAppearances?: boolean
+  importedGoals?: boolean
   notes?: boolean
   joinedAt?: boolean
   userId?: boolean
@@ -767,6 +841,8 @@ export type PlayerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   jerseyNumber?: boolean
   status?: boolean
   defaultMinutes?: boolean
+  importedAppearances?: boolean
+  importedGoals?: boolean
   notes?: boolean
   joinedAt?: boolean
   userId?: boolean
@@ -782,6 +858,8 @@ export type PlayerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   jerseyNumber?: boolean
   status?: boolean
   defaultMinutes?: boolean
+  importedAppearances?: boolean
+  importedGoals?: boolean
   notes?: boolean
   joinedAt?: boolean
   userId?: boolean
@@ -797,6 +875,8 @@ export type PlayerSelectScalar = {
   jerseyNumber?: boolean
   status?: boolean
   defaultMinutes?: boolean
+  importedAppearances?: boolean
+  importedGoals?: boolean
   notes?: boolean
   joinedAt?: boolean
   userId?: boolean
@@ -804,7 +884,7 @@ export type PlayerSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PlayerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "position" | "jerseyNumber" | "status" | "defaultMinutes" | "notes" | "joinedAt" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["player"]>
+export type PlayerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "position" | "jerseyNumber" | "status" | "defaultMinutes" | "importedAppearances" | "importedGoals" | "notes" | "joinedAt" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["player"]>
 export type PlayerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.Player$userArgs<ExtArgs>
   participations?: boolean | Prisma.Player$participationsArgs<ExtArgs>
@@ -830,6 +910,8 @@ export type $PlayerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     jerseyNumber: number | null
     status: $Enums.PlayerStatus
     defaultMinutes: number
+    importedAppearances: number
+    importedGoals: number
     notes: string | null
     joinedAt: Date
     userId: string | null
@@ -1266,6 +1348,8 @@ export interface PlayerFieldRefs {
   readonly jerseyNumber: Prisma.FieldRef<"Player", 'Int'>
   readonly status: Prisma.FieldRef<"Player", 'PlayerStatus'>
   readonly defaultMinutes: Prisma.FieldRef<"Player", 'Int'>
+  readonly importedAppearances: Prisma.FieldRef<"Player", 'Int'>
+  readonly importedGoals: Prisma.FieldRef<"Player", 'Int'>
   readonly notes: Prisma.FieldRef<"Player", 'String'>
   readonly joinedAt: Prisma.FieldRef<"Player", 'DateTime'>
   readonly userId: Prisma.FieldRef<"Player", 'String'>

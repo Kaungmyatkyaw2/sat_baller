@@ -101,6 +101,8 @@ model Player {
   jerseyNumber   Int?
   status         PlayerStatus   @default(ACTIVE)
   defaultMinutes Int            @default(60)
+  importedAppearances Int       @default(0)
+  importedGoals       Int       @default(0)
   notes          String?        @db.Text
   joinedAt       DateTime       @default(now())
 

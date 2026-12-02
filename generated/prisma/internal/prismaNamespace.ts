@@ -1114,6 +1114,8 @@ export const PlayerScalarFieldEnum = {
   jerseyNumber: 'jerseyNumber',
   status: 'status',
   defaultMinutes: 'defaultMinutes',
+  importedAppearances: 'importedAppearances',
+  importedGoals: 'importedGoals',
   notes: 'notes',
   joinedAt: 'joinedAt',
   userId: 'userId',
