@@ -8,12 +8,12 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/User'
-export type * from './models/Account'
-export type * from './models/Session'
-export type * from './models/VerificationToken'
-export type * from './models/Player'
-export type * from './models/Match'
-export type * from './models/MatchParticipation'
-export type * from './models/GoalEvent'
-export type * from './commonInputTypes'
+export type * from './models/User.ts'
+export type * from './models/Account.ts'
+export type * from './models/Session.ts'
+export type * from './models/VerificationToken.ts'
+export type * from './models/Player.ts'
+export type * from './models/Match.ts'
+export type * from './models/MatchParticipation.ts'
+export type * from './models/GoalEvent.ts'
+export type * from './commonInputTypes.ts'
